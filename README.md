@@ -8,7 +8,7 @@ command line, the reason you give, start and end times, the exit status, the
 complete stdout and stderr, and which files in the case were created,
 modified or deleted, each with its hash. Entries are hash-chained, so editing,
 removing or reordering an entry afterwards is detected. When the case is
-done, dflog exports the log as a text, HTML or Markdown report.
+done, dflog exports the log as a text, HTML, Markdown or Typst report.
 
 ```console
 $ dflog init --examiner "Jane Doe" --case-id 2026-0042 case-0042
@@ -166,9 +166,12 @@ intact, it prints the current **head hash**, the hash of the last entry.
 
 ```console
 $ dflog export                      # text report in reports/
-$ dflog export -f html              # or: markdown
+$ dflog export -f html              # or: markdown, typst
 $ dflog export -o /path/report.md   # format taken from the extension
 ```
+
+The Typst report (`.typ`) is meant to be turned into a PDF with
+[Typst](https://typst.app): `typst compile report.typ`.
 
 Reports contain the case details, the verification result, the hash of the
 journal file, and every entry with its changes. Without `-o`, reports are

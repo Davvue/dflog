@@ -5,6 +5,7 @@
 ### Added
 
 - `dflog update` to check for a new version
+- Typst renderer for log exports (`dflog export -f typst` or `dflog export -o <name>.typ`)
 
 ## [0.2.0] - 2026-11-23
 

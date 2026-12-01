@@ -4,12 +4,14 @@ pub mod markdown;
 #[cfg(test)]
 mod test_fixtures;
 pub mod text;
+pub mod typst;
 
 use crate::error::{Error, Result};
 use crate::journal::{Entry, Verification};
 use crate::report_renderer::html::HtmlRenderer;
 use crate::report_renderer::markdown::MarkdownRenderer;
 use crate::report_renderer::text::TextRenderer;
+use crate::report_renderer::typst::TypstRenderer;
 use clap::ValueEnum;
 use serde::{Deserialize, Serialize};
 use std::io::Write;
@@ -22,6 +24,7 @@ pub enum ReportFormat {
     Text,
     Html,
     Markdown,
+    Typst,
 }
 
 impl ReportFormat {
@@ -30,6 +33,7 @@ impl ReportFormat {
             ReportFormat::Text => &TextRenderer,
             ReportFormat::Html => &HtmlRenderer,
             ReportFormat::Markdown => &MarkdownRenderer,
+            ReportFormat::Typst => &TypstRenderer,
         }
     }
 
@@ -38,6 +42,7 @@ impl ReportFormat {
             ReportFormat::Text => "txt",
             ReportFormat::Html => "html",
             ReportFormat::Markdown => "md",
+            ReportFormat::Typst => "typ",
         }
     }
 
