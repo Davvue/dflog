@@ -88,6 +88,15 @@ pub enum Error {
     /// Any other I/O failure.
     #[error(transparent)]
     Io(#[from] std::io::Error),
+
+    #[error("could not check for updates: {0}")]
+    UpdateCheck(#[from] ureq::Error),
+
+    #[error("GitHub API rate limit reached, try again later")]
+    UpdateRateLimited,
+
+    #[error("latest release has an invalid version tag {tag:?}: {source}")]
+    InvalidReleaseTag { tag: String, source: semver::Error },
 }
 
 /// Shorthand for results that fail with [`Error`].
