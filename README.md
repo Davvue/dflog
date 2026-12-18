@@ -70,6 +70,18 @@ is completed as well, using that command's own completion.
 For other shells, see your shell's documentation on where to put
 completion scripts.
 
+### Checking for updates
+
+```console
+$ dflog update
+```
+
+This asks GitHub for the latest release and tells you whether a newer
+version is available, with a link to its release page. It only checks and
+never downloads or installs anything: update the same way you installed
+dflog. GitHub limits unauthenticated requests to 60 per hour per IP address,
+so if you hit the limit, try again later.
+
 ## Workflow
 
 ### 1. Create a workspace
